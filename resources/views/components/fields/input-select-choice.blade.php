@@ -1,0 +1,10 @@
+<div class="mb-7 fv-row">
+    <label for="role_id" class="required fs-5 fw-bold mb-2 @error('title') is-invalid @enderror">{{ $title }}</label>
+    <select name="{{ $name }}" id="{{ $id }}" data-control="select2" data-hide-search="true" data-placeholder="{{ $placeholder }}" class="form-select form-select-solid">
+            <option value="{{ null }}">{{ t('Select') }}</option>
+            @foreach($choices as $choice)
+              <option value="{{ $choice->id }}" {{ @(($choice->id == $value) ?'selected':'') }}>{{ t($choice->name) }}</option>
+            @endforeach
+        </select>
+    <div id="{{ $name }}-error" class="text-danger error-msg">{{-- $message --}}</div>
+</div>

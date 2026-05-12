@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Resources\Cars;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CarsCategoriesResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'=>$this->id,
+            'name'=>$this->name,
+            'image'=>$this->image ? asset('storage/cars_images/'. $this->image): '',
+        ];
+    }
+}
